@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+</head>
+
+<body style="font-family:Arial; background:#f2f2f2;">
+
+    <div style="width:80%; margin:auto; padding-top:30px;">
+
+        <h1 style="text-align:center;">🛒 Shopping Cart</h1>
+
+        {% for item in cart_items %}
+            <div style="background:white; border:1px solid #ddd; padding:15px; margin:15px; border-radius:10px;">
+
+                <h3>{{ item.book.title }}</h3>
+                <p>💰 Price: ₹{{ item.book.price }}</p>
+                <p>📦 Quantity: {{ item.quantity }}</p>
+
+                <p>
+                    <a href="/add/{{ item.book.id }}/"
+                       style="padding:5px 10px; background:green; color:white; text-decoration:none;">
+                        ➕ Add
+                    </a>
+
+                    <a href="/decrease/{{ item.id }}/"
+                       style="padding:5px 10px; background:orange; color:white; text-decoration:none;">
+                        ➖ Remove One
+                    </a>
+
+                    <a href="/remove/{{ item.id }}/"
+                       style="padding:5px 10px; background:red; color:white; text-decoration:none;">
+                        ❌ Delete
+                    </a>
+                </p>
+
+            </div>
+
+        {% empty %}
+            <h3 style="text-align:center; color:red;">Your cart is empty 🛒</h3>
+        {% endfor %}
+
+        <hr>
+
+        <h2 style="text-align:center; background:green; color:white; padding:10px;">
+            💰 Total: ₹{{ total }}
+        </h2>
+
+        <div style="text-align:center; margin-top:20px;">
+            <a href="{% url 'home' %}"
+               style="padding:10px 20px; background:blue; color:white; text-decoration:none;">
+                ⬅ Back to Home
+            </a>
+
+            <a href="/checkout/"
+               style="padding:10px 20px; background:black; color:white; text-decoration:none;">
+                Proceed to Checkout ➡
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
+
+
+
+

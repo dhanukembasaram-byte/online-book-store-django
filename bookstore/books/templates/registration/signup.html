@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background-image:url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f");
+            background-size:cover;
+            background-position:center;
+        }
+
+        .box{
+            background:rgba(255,255,255,0.9);
+            padding:30px;
+            border-radius:10px;
+            width:350px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Create Account</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <br>
+
+    <a href="/accounts/login/">Already have an account? Login</a>
+</div>
+
+</body>
+</html>
